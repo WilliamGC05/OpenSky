@@ -286,6 +286,7 @@ module.exports = NodeHelper.create({
       pages, names,
       prefs: {
         accent: accent.normalize(s.look && s.look.accent) || "peach",   // (checked: it goes into the panel's HTML)
+        theme: (s.look && s.look.theme) === "dark" ? "dark" : "light",
         wordgame: (s.wordgame && s.wordgame.source) === "opensky" ? "opensky" : "nyt",
         photos: !(s.photos && s.photos.enabled === false),
         trashDay: (s.pickup && s.pickup.trashDay) || ""
@@ -371,6 +372,11 @@ module.exports = NodeHelper.create({
       if (!a) return this.sendSocketNotification("OS_SET_NOTICE", { type: "error", message: "That isn't a color — type a code like #3b82f6" });
       s.look = s.look || {};
       if (a === "peach") delete s.look.accent; else s.look.accent = a;
+    }
+    if ("theme" in patch) {
+      // light is the default, so it's left out
+      s.look = s.look || {};
+      if (patch.theme === "dark") s.look.theme = "dark"; else delete s.look.theme;
     }
     if ("wordgame" in patch) { s.wordgame = s.wordgame || {}; s.wordgame.source = patch.wordgame === "opensky" ? "opensky" : "nyt"; restartNeeded = true; }
     if ("photos" in patch) { s.photos = s.photos || {}; s.photos.enabled = !!patch.photos; restartNeeded = true; }

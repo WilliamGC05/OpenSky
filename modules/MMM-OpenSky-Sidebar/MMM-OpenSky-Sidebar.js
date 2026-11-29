@@ -20,6 +20,7 @@ Module.register("MMM-OpenSky-Sidebar", {
     idleReturnMinutes: 5,
     showSettings: false,         // true once a settings page/module is installed
     accent: null,                // opensky.json → look.accent: a palette color name ("teal") or "#rrggbb"; null = peach
+    theme: "light",              // opensky.json → look.theme: "light" or "dark" (css/opensky-dark.css)
     scale: "auto",               // opensky.json → look.scale: "auto" fits the 1920×1080 design to the screen; or a number (e.g. 1.2)
     ui: { width: 92, gap: 8, tile: 76, icon: 28, font: 12 }
   },
@@ -35,6 +36,7 @@ Module.register("MMM-OpenSky-Sidebar", {
     ["pointerdown", "touchstart", "keydown", "wheel"].forEach((ev) => document.addEventListener(ev, touch, { capture: true, passive: true }));
     if (this.config.idleReturnMinutes > 0) setInterval(() => this.checkIdle(), 10 * 1000);
     document.documentElement.style.setProperty("--os-side-width", `${this.config.ui.width}px`);
+    this.applyTheme(this.config.theme);
     this.applyAccent(this.config.accent);
     this.applyScale();
     window.addEventListener("resize", () => this.applyScale());
@@ -50,6 +52,11 @@ Module.register("MMM-OpenSky-Sidebar", {
     document.documentElement.style.setProperty("--os-zoom", String(z));
   },
 
+  // Light or dark: css/opensky-dark.css styles everything under html[data-theme="dark"]
+  applyTheme(theme) {
+    document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+  },
+
   // The accent color for every module (css/opensky.css defines the default peach tones)
   applyAccent(accent) {
     const pal = window.OpenSkyEventColors && window.OpenSkyEventColors.PALETTE;
@@ -59,8 +66,9 @@ Module.register("MMM-OpenSky-Sidebar", {
     root.setProperty("--os-accent", a);
     root.setProperty("--os-accent-mid", mix(70, "white"));
     root.setProperty("--os-accent-light", mix(60, "white"));
-    root.setProperty("--os-accent-soft", mix(28, "white"));
-    root.setProperty("--os-accent-tint", mix(9, "white"));
+    // the pale shades are backgrounds: mixed into the page color (white, or dark gray in the dark theme)
+    root.setProperty("--os-accent-soft", mix(28, "var(--os-mix-base, white)"));
+    root.setProperty("--os-accent-tint", mix(9, "var(--os-mix-base, white)"));
     root.setProperty("--os-accent-dark", mix(78, "black"));
   },
 

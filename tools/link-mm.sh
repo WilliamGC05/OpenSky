@@ -14,6 +14,7 @@ for m in "$REPO"/modules/MMM-OpenSky-*; do ln -sfn "$m" "$MM/modules/$(basename 
 ln -sfn "$REPO/lib" "$MM/modules/opensky-lib"
 # base theme + config builder (settings stay in OpenSky's config/ folder; the start-up sets OPENSKY_SETTINGS etc.)
 ln -sfn "$REPO/css/opensky.css" "$MM/css/opensky.css"
+ln -sfn "$REPO/css/opensky-dark.css" "$MM/css/opensky-dark.css"   # the dark theme (opensky.css @imports it)
 ln -sfn "$REPO/config/config.js" "$MM/config/config.js"
 
 # pinned community modules (name url commit)

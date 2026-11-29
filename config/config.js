@@ -267,6 +267,7 @@ const fixed = [
       screenServiceUrl: (s.screen && s.screen.serviceUrl) || null,
       showSettings: true,
       accent: accentOf(s.look && s.look.accent),
+      theme: (s.look && s.look.theme) === "dark" ? "dark" : "light",
       scale: (s.look && s.look.scale) || "auto"
     }
   }

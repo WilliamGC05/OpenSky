@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — dark theme
+- **Dark theme (dark gray).** Settings → Look & extras → Theme: Light / Dark, or `"look": { "theme": "dark" }` in
+  opensky.json. It switches live, no restart. Event, list and accent colors follow it (tinted dark gray instead of
+  pale). The theme is `css/opensky-dark.css`, generated from the light theme by `tools/make-dark-theme.py`, so module
+  CSS stays as it is; re-run the script after changing any module's CSS (`tools/test-config.js` checks it's current).
+- Existing installs: run `./install.sh` again (or `tools/link-mm.sh`) once, so MagicMirror gets the new stylesheet.
+
 ## 1.1.0 — 2026-12-01
 - **Add photos to the slideshow from your phone** (#22, thanks @chelming): in phone setup → Photos, tap *Add photos
   from this phone* and pick one or many (JPEG, PNG or WebP, up to 40 MB each). Tap a photo there to delete it; it asks

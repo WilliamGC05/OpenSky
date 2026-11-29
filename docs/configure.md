@@ -46,10 +46,14 @@ After changing either file, run **`opensky restart`**. If the screen doesn't com
 - `locale.locale`: how dates are written (`"en-US"`, `"en-GB"`…) — on the screen and in date boxes.
 - The **time zone** comes from the Pi itself. To change it: `sudo raspi-config nonint do_change_timezone America/Chicago` (use your zone).
 
-## Accent color and size
+## Theme, accent color and size
 ```json
-"look": { "accent": "teal", "scale": "auto" }
+"look": { "theme": "dark", "accent": "teal", "scale": "auto" }
 ```
+`theme`: `"light"` (the default) or `"dark"` (dark gray). Switch it on the screen too: Settings → Look & extras →
+Theme. The dark theme is `css/opensky-dark.css`, generated from the light theme by `python3 tools/make-dark-theme.py`
+— re-run that after changing any module's CSS (`--check` tells you if it's out of date).
+
 `scale`: OpenSky is laid out for a 1920×1080 screen and is scaled to fit yours (`"auto"`): a 1280×720 screen shows
 the same layout at two-thirds size, a 4K screen at double size. Want it bigger or smaller? Use a number, e.g. `1.2`.
 

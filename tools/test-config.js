@@ -101,5 +101,16 @@ ok("18 the Pi's rule (lib/accent.js) and the screen/phone's (OpenSkyAccent) agre
 delete global.window; delete global.document;
 
 
+// theme: only "dark" turns the dark theme on; anything else (or nothing) is light
+const themeIn = (look) => mod(build(look === undefined ? {} : { look }), "MMM-OpenSky-Sidebar").config.theme;
+const themes = [[undefined, "light"], [{}, "light"], [{ theme: "dark" }, "dark"], [{ theme: "light" }, "light"], [{ theme: "Dark" }, "light"], [{ theme: 1 }, "light"]];
+const gotThemes = themes.map(([l]) => themeIn(l));
+ok("19 theme: look.theme \"dark\" → dark; missing or anything else → light", gotThemes.every((g, i) => g === themes[i][1]), gotThemes);
+// the dark stylesheet is generated from the light one: it must be up to date and linked into MagicMirror
+const gen = require("child_process").spawnSync("python3", [path.join(__dirname, "make-dark-theme.py"), "--check"], { encoding: "utf8" });
+const baseCss = fs.readFileSync(path.join(__dirname, "..", "css", "opensky.css"), "utf8");
+ok("20 css/opensky-dark.css is up to date with the light theme, imported first by opensky.css and linked by link-mm.sh",
+  gen.status === 0 && /^@import url\("opensky-dark\.css"\)/.test(baseCss) &&
+  fs.readFileSync(path.join(__dirname, "link-mm.sh"), "utf8").includes("css/opensky-dark.css"), (gen.stdout || gen.stderr || "").trim());
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`SUMMARY pass=${passed} fail=${failed}`);

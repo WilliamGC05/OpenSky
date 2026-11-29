@@ -260,6 +260,7 @@ Module.register("MMM-OpenSky-Settings", {
       </section>
       <section class="ost-section">
         <h3>Look &amp; extras</h3>
+        <div class="ost-row"><span class="ost-label">Theme</span><span class="ost-seg" data-seg="theme"><button data-v="light" class="${P.prefs.theme !== "dark" ? "on" : ""}">Light</button><button data-v="dark" class="${P.prefs.theme === "dark" ? "on" : ""}">Dark</button></span></div>
         <div class="ost-row"><span class="ost-label">Accent color</span><span class="ost-chips">${[...accents, ...(custom ? [custom] : [])].map((c) => `<button class="ost-chip${c === P.prefs.accent ? " on" : ""}" data-accent="${c}" aria-label="${c}"></button>`).join("")}</span></div>
         <div class="ost-row"><span class="ost-label">Or a color code</span><span class="ost-swatch"></span><input class="ost-input ost-hex" maxlength="7" data-okb-caps="off" autocomplete="off" spellcheck="false" placeholder="#3b82f6" value="${esc(this.hexDraft)}"><button class="ost-btn ost-hex-use">Use</button></div>
         <div class="ost-note ost-hex-note">Any color as a code, e.g. your team's color (the # is optional).</div>
@@ -317,6 +318,9 @@ Module.register("MMM-OpenSky-Settings", {
     hexIn.onkeydown = (e) => { if (e.key === "Enter") useHex(); };
     box.querySelector(".ost-hex-use").onclick = useHex;
     preview();
+    box.querySelectorAll('[data-seg="theme"] button').forEach((b) => {
+      b.onclick = () => { const sb = MM.getModules().withClass("MMM-OpenSky-Sidebar")[0]; if (sb) sb.applyTheme(b.dataset.v); this.savePrefs({ theme: b.dataset.v }); };
+    });
     box.querySelectorAll('[data-seg="wordgame"] button').forEach((b) => { b.onclick = () => this.savePrefs({ wordgame: b.dataset.v }); });
     box.querySelector('.ost-toggle[data-id="photos"]').onclick = () => this.savePrefs({ photos: !P.prefs.photos });
     box.querySelector('[data-pref="trashDay"]').onchange = (e) => this.savePrefs({ trashDay: e.target.value });
