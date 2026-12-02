@@ -50,6 +50,9 @@ After changing either file, run **`opensky restart`**. If the screen doesn't com
 ```json
 "look": { "theme": "dark", "accent": "teal", "scale": "auto" }
 ```
+`effects`: `"full"` (the default) or `"reduced"`: no blur behind pop-ups or around slideshow photos, which makes menus
+noticeably smoother on a Pi 4. Also on the screen: Settings → Look & extras → Effects.
+
 `theme`: `"light"` (the default) or `"dark"` (dark gray). Switch it on the screen too: Settings → Look & extras →
 Theme. The dark theme is `css/opensky-dark.css`, generated from the light theme by `python3 tools/make-dark-theme.py`
 — re-run that after changing any module's CSS (`--check` tells you if it's out of date).

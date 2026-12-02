@@ -89,3 +89,14 @@ html, body {
 .os-toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform .25s ease; }
 .os-toast[data-type="success"] { background: #3f9467; }   /* muted sage, matches the palette */
 .os-toast[data-type="error"] { background: #d2604e; }     /* soft coral red */
+
+/* ---- Reduced effects (opensky.json → look.effects: "reduced", or Settings → Look & extras → Effects) ----
+   A blur behind a full-screen pop-up is re-drawn for every frame anything underneath changes (the clock, a photo
+   fading in), which a Pi 4's GPU can't keep up with: menus lag. Reduced: a plain, slightly darker dim instead, and
+   no blurred photo filling the space around a slideshow picture. */
+html[data-effects="reduced"] .osl-overlay,
+html[data-effects="reduced"] .ost-overlay,
+html[data-effects="reduced"] .osu-overlay,
+html[data-effects="reduced"] .calendar-editor-overlay { backdrop-filter: none !important; background: rgba(0, 0, 0, .62) !important; }
+html[data-effects="reduced"] .hd-ph-blur { filter: none !important; display: none; }
+html[data-effects="reduced"] .mu-backdrop { filter: none !important; display: none; }

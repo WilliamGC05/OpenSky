@@ -287,6 +287,7 @@ module.exports = NodeHelper.create({
       prefs: {
         accent: accent.normalize(s.look && s.look.accent) || "peach",   // (checked: it goes into the panel's HTML)
         theme: (s.look && s.look.theme) === "dark" ? "dark" : "light",
+        effects: (s.look && s.look.effects) === "reduced" ? "reduced" : "full",
         wordgame: (s.wordgame && s.wordgame.source) === "opensky" ? "opensky" : "nyt",
         photos: !(s.photos && s.photos.enabled === false),
         trashDay: (s.pickup && s.pickup.trashDay) || ""
@@ -377,6 +378,11 @@ module.exports = NodeHelper.create({
       // light is the default, so it's left out
       s.look = s.look || {};
       if (patch.theme === "dark") s.look.theme = "dark"; else delete s.look.theme;
+    }
+    if ("effects" in patch) {
+      // full is the default, so it's left out
+      s.look = s.look || {};
+      if (patch.effects === "reduced") s.look.effects = "reduced"; else delete s.look.effects;
     }
     if ("wordgame" in patch) { s.wordgame = s.wordgame || {}; s.wordgame.source = patch.wordgame === "opensky" ? "opensky" : "nyt"; restartNeeded = true; }
     if ("photos" in patch) { s.photos = s.photos || {}; s.photos.enabled = !!patch.photos; restartNeeded = true; }

@@ -5,6 +5,8 @@
   opensky.json. It switches live, no restart. Event, list and accent colors follow it (tinted dark gray instead of
   pale). The theme is `css/opensky-dark.css`, generated from the light theme by `tools/make-dark-theme.py`, so module
   CSS stays as it is; re-run the script after changing any module's CSS (`tools/test-config.js` checks it's current).
+- **Effects: Full / Reduced (faster).** Settings → Look & extras → Effects, or `"look": { "effects": "reduced" }`.
+  Reduced drops the blur behind pop-ups and around slideshow photos, which a Pi 4 can't redraw smoothly: menus lag.
 - Existing installs: run `./install.sh` again (or `tools/link-mm.sh`) once, so MagicMirror gets the new stylesheet.
 
 ## 1.1.0 — 2026-12-01

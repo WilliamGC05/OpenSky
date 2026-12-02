@@ -106,6 +106,10 @@ const themeIn = (look) => mod(build(look === undefined ? {} : { look }), "MMM-Op
 const themes = [[undefined, "light"], [{}, "light"], [{ theme: "dark" }, "dark"], [{ theme: "light" }, "light"], [{ theme: "Dark" }, "light"], [{ theme: 1 }, "light"]];
 const gotThemes = themes.map(([l]) => themeIn(l));
 ok("19 theme: look.theme \"dark\" → dark; missing or anything else → light", gotThemes.every((g, i) => g === themes[i][1]), gotThemes);
+const effectsIn = (look) => mod(build(look === undefined ? {} : { look }), "MMM-OpenSky-Sidebar").config.effects;
+const effs = [[undefined, "full"], [{ effects: "reduced" }, "reduced"], [{ effects: "full" }, "full"], [{ effects: "off" }, "full"]];
+const gotEffs = effs.map(([l]) => effectsIn(l));
+ok("21 effects: look.effects \"reduced\" → reduced; missing or anything else → full", gotEffs.every((g, i) => g === effs[i][1]), gotEffs);
 // the dark stylesheet is generated from the light one: it must be up to date and linked into MagicMirror
 const gen = require("child_process").spawnSync("python3", [path.join(__dirname, "make-dark-theme.py"), "--check"], { encoding: "utf8" });
 const baseCss = fs.readFileSync(path.join(__dirname, "..", "css", "opensky.css"), "utf8");

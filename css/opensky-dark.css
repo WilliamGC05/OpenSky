@@ -20,6 +20,12 @@ html[data-theme="dark"] .os-toast[data-type="success"] {
 html[data-theme="dark"] .os-toast[data-type="error"] {
   background: #d2604e;
 }
+html[data-theme="dark"][data-effects="reduced"] .osl-overlay,
+html[data-theme="dark"][data-effects="reduced"] .ost-overlay,
+html[data-theme="dark"][data-effects="reduced"] .osu-overlay,
+html[data-theme="dark"][data-effects="reduced"] .calendar-editor-overlay {
+  background: rgba(0, 0, 0, .62) !important;
+}
 
 /* ---- lib/client/list-columns.css ---- */
 html[data-theme="dark"] .lc-list {

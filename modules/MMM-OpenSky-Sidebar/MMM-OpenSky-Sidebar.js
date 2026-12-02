@@ -21,6 +21,7 @@ Module.register("MMM-OpenSky-Sidebar", {
     showSettings: false,         // true once a settings page/module is installed
     accent: null,                // opensky.json → look.accent: a palette color name ("teal") or "#rrggbb"; null = peach
     theme: "light",              // opensky.json → look.theme: "light" or "dark" (css/opensky-dark.css)
+    effects: "full",             // opensky.json → look.effects: "full" or "reduced" (no blur: faster on a Pi 4)
     scale: "auto",               // opensky.json → look.scale: "auto" fits the 1920×1080 design to the screen; or a number (e.g. 1.2)
     ui: { width: 92, gap: 8, tile: 76, icon: 28, font: 12 }
   },
@@ -37,6 +38,7 @@ Module.register("MMM-OpenSky-Sidebar", {
     if (this.config.idleReturnMinutes > 0) setInterval(() => this.checkIdle(), 10 * 1000);
     document.documentElement.style.setProperty("--os-side-width", `${this.config.ui.width}px`);
     this.applyTheme(this.config.theme);
+    this.applyEffects(this.config.effects);
     this.applyAccent(this.config.accent);
     this.applyScale();
     window.addEventListener("resize", () => this.applyScale());
@@ -55,6 +57,11 @@ Module.register("MMM-OpenSky-Sidebar", {
   // Light or dark: css/opensky-dark.css styles everything under html[data-theme="dark"]
   applyTheme(theme) {
     document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+  },
+
+  // Full or reduced effects (reduced: no blur, see the end of css/opensky.css)
+  applyEffects(effects) {
+    document.documentElement.dataset.effects = effects === "reduced" ? "reduced" : "full";
   },
 
   // The accent color for every module (css/opensky.css defines the default peach tones)

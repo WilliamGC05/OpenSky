@@ -268,6 +268,7 @@ const fixed = [
       showSettings: true,
       accent: accentOf(s.look && s.look.accent),
       theme: (s.look && s.look.theme) === "dark" ? "dark" : "light",
+      effects: (s.look && s.look.effects) === "reduced" ? "reduced" : "full",
       scale: (s.look && s.look.scale) || "auto"
     }
   }
